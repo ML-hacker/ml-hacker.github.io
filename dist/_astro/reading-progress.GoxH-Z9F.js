@@ -1,0 +1,1 @@
+function e(){let e=window.scrollY,t=document.querySelector(`#markdown-wrapper`);if(!t){let t=document.documentElement.scrollHeight-window.innerHeight;return t>0?Math.min(1,Math.max(0,e/t)):0}let n=t.offsetTop+t.offsetHeight-window.innerHeight;return n<=0?1:Math.min(1,Math.max(0,e/n))}export{e as t};
