@@ -1,0 +1,4 @@
+title: Folio
+description: 基于 astro-gyoza 重构的 Astro 博客主题，升级到最新技术栈，简洁、快速、零 React 运行时
+image: /logo.svg
+link: https://github.com/ethanmakes/astro-folio

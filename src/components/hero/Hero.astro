@@ -1,0 +1,53 @@
+---
+// 首页刊头（原整屏 Hero 改版）：杂志 masthead 结构——衬线字标、简介、数据行、
+// 粗细双线、栏目行。内容全部取自 config 与文章集合，不写死。
+import { hero } from '@/config.json'
+import SocialList from './SocialList.astro'
+import { withBase } from '@/utils/url'
+import { getSortedPosts, getAllPostsWordCount, getAllCategories } from '@/utils/content'
+
+const posts = await getSortedPosts()
+const wordCount = await getAllPostsWordCount()
+const categories = await getAllCategories()
+
+const wordCountStr = wordCount.toLocaleString('en-US')
+---
+
+<section class="mx-auto max-w-[1100px] px-4 md:px-8 pt-12 md:pt-16 lg:pt-20">
+  <h1
+    class="font-serif font-bold text-primary leading-none tracking-[-0.01em] text-[clamp(2.75rem,6vw,4.25rem)]"
+  >
+    {hero.name}<span class="text-accent">.</span>
+  </h1>
+
+  <p class="mt-5 max-w-[640px] text-[15px] md:text-base leading-[1.9] text-secondary whitespace-pre-line">
+    {hero.bio}
+  </p>
+
+  <div class="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+    <p class="flex flex-wrap items-center gap-x-3 text-[13px] tracking-wide text-secondary">
+      <span>
+        <span class="font-semibold text-primary tabular-nums">{posts.length}</span> 篇文章
+      </span>
+      <span aria-hidden="true" class="text-zinc-300 dark:text-zinc-600">/</span>
+      <span>
+        <span class="font-semibold text-primary tabular-nums">{wordCountStr}</span> 字
+      </span>
+      <span aria-hidden="true" class="text-zinc-300 dark:text-zinc-600">/</span>
+      <span>
+        <span class="font-semibold text-primary tabular-nums">{categories.length}</span> 个分类
+      </span>
+    </p>
+    <SocialList />
+  </div>
+
+  {/* 报纸刊头双线：上粗下细，同为墨色，下线略淡 */}
+  <div aria-hidden="true" class="mt-6">
+    <div class="h-[3px]" style="background-color: rgb(var(--color-text-primary))"></div>
+    <div
+      class="mt-[3px] h-px opacity-60"
+      style="background-color: rgb(var(--color-text-primary))"
+    >
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths } from 'astro'
+import PageLayout from '@/layouts/PageLayout.astro'
+import PostList from '@/components/post/PostList.astro'
+import PostPagination from '@/components/post/PostPagination.astro'
+import { getSortedPosts } from '@/utils/content'
+import appConfig from '@/config.json'
+import SectionBlock from '@/components/SectionBlock.astro'
+import { withBase } from '@/utils/url'
+import type { CollectionEntry } from 'astro:content'
+
+export const getStaticPaths = (async () => {
+  // Posts 列表页：展示所有技术文章（生活随笔 category: 生活 不在此列）
+  const sortedPosts = (await getSortedPosts()).filter(post => post.data.category !== '生活')
+  const { perPage } = appConfig.posts
+  const totalPage = Math.ceil(sortedPosts.length / perPage)
+
+  const paths = Array.from({ length: totalPage }).map((_, i) => {
+    const data = sortedPosts.slice(i * perPage, (i + 1) * perPage)
+    const props = { currentPage: i + 1, totalPage, data }
+    const params = {
+      page: i === 0 ? undefined : `page/${i + 1}`,
+    }
+    return { params, props }
+  })
+
+  return paths
+}) satisfies GetStaticPaths
+
+interface Props {
+  currentPage: number
+  totalPage: number
+  data: CollectionEntry<'posts'>[]
+}
+
+const { currentPage, totalPage, data } = Astro.props
+
+const getPageUrl = (page: number) => {
+  if (page === 1) return withBase('/posts')
+  return withBase(`/posts/page/${page}`)
+}
+---
+
+<PageLayout title="Posts" description="全部技术文章">
+  <div class="max-w-[1100px] px-4 md:px-8 pt-12 pb-20 lg:pt-16 mx-auto">
+    <SectionBlock title="全部文章">
+      <PostList posts={data} />
+      {
+        totalPage > 1 && (
+          <PostPagination current={currentPage} total={totalPage} getPageUrl={getPageUrl} />
+        )
+      }
+    </SectionBlock>
+  </div>
+</PageLayout>

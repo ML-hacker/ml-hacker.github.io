@@ -1,0 +1,64 @@
+{
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.6",
+    "@shikijs/rehype": "^4.6.0",
+    "@shikijs/transformers": "^4.6.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/chroma-js": "^3.1.3",
+    "@types/qrcode": "^1.5.5",
+    "astro": "^7.4.13",
+    "chroma-js": "^3.3.0",
+    "clsx": "^2.1.1",
+    "hastscript": "^9.0.0",
+    "katex": "^0.16.10",
+    "mdast-util-to-string": "^4.0.0",
+    "pagefind": "^1.6.0",
+    "qrcode": "1.5.4",
+    "reading-time": "^1.5.0",
+    "rehype-katex": "^7.0.1",
+    "remark-directive": "^4.0.0",
+    "remark-math": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "unist-util-visit": "^5.0.0"
+  },
+  "description": "A clean, fast blog theme for Astro — rebuilt from astro-gyoza on the latest stack.",
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "@inquirer/prompts": "^8.8.1",
+    "lint-staged": "^15.2.2",
+    "micromark-util-symbol": "^2.0.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "simple-git-hooks": "^2.11.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "license": "MIT",
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,astro,md,css,json}": "prettier --write"
+  },
+  "name": "astro-folio",
+  "scripts": {
+    "astro": "astro",
+    "build": "astro check && astro build && pagefind --site dist",
+    "dev": "astro dev",
+    "lint": "prettier --write .",
+    "new-friend": "node scripts/new-friend.js",
+    "new-post": "node scripts/new-post.js",
+    "new-project": "node scripts/new-project.js",
+    "prepare": "pnpm exec simple-git-hooks",
+    "preview": "astro preview"
+  },
+  "simple-git-hooks": {
+    "commit-msg": "pnpm exec commitlint --edit $1",
+    "pre-commit": "pnpm exec lint-staged"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

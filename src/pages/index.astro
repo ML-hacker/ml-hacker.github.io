@@ -1,0 +1,41 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro'
+import PostList from '@/components/post/PostList.astro'
+import { getSortedPosts, getAllCategories } from '@/utils/content'
+import SectionBlock from '@/components/SectionBlock.astro'
+import CategoryList from '@/components/CategoryList.astro'
+import { withBase } from '@/utils/url'
+import Hero from '@/components/hero/Hero.astro'
+
+// 首页只展示最新发布的几篇技术文章（生活随笔不在此列）
+const RECENT_COUNT = 6
+const sortedPosts = (await getSortedPosts()).filter(post => post.data.category !== '生活')
+const recentPosts = sortedPosts.slice(0, RECENT_COUNT)
+
+const allCategories = await getAllCategories()
+---
+
+<PageLayout>
+  <div>
+    <Hero />
+    <div class="max-w-[1100px] px-4 md:px-8 pt-12 pb-20 lg:pt-16 mx-auto grid lg:grid-cols-[auto_300px] gap-10">
+      <div class="min-w-0">
+        <SectionBlock title="最新发布">
+          <PostList posts={recentPosts} />
+          <div class="mt-4 text-right">
+            <a class="text-sm text-secondary hover:text-accent" href={withBase('/posts')}>
+              查看全部文章 <i class="iconfont icon-arrow-right" />
+            </a>
+          </div>
+        </SectionBlock>
+      </div>
+      <div>
+        <aside class="md:sticky md:top-20 space-y-10">
+          <SectionBlock title="分类">
+            <CategoryList categories={allCategories} />
+          </SectionBlock>
+        </aside>
+      </div>
+    </div>
+  </div>
+</PageLayout>

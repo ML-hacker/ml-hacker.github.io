@@ -1,0 +1,74 @@
+---
+// 文章右侧栏的分享/赞赏按钮。弹窗本体在 ShareDialogs.astro（须渲染在页面顶层，
+// 否则会被右侧栏的 hidden lg:block 在移动端连子树一起隐藏），这里只负责按钮与脚本绑定。
+import { sponsor } from '@/config.json'
+---
+
+<div
+  class="absolute left-0 bottom-0 flex flex-col gap-4"
+  style="transform: translateY(calc(100% + 24px))"
+>
+  <button
+    type="button"
+    aria-label="Share this post"
+    class="size-6 text-xl leading-none hover:text-accent"
+    data-share-open
+  >
+    <i class="iconfont icon-share"></i>
+  </button>
+  {sponsor.wechat && (
+    <button
+      type="button"
+      aria-label="Donate to author"
+      class="size-6 text-xl leading-none hover:text-accent"
+      data-donate-open
+    >
+      <i class="iconfont icon-user-heart"></i>
+    </button>
+  )}
+</div>
+
+<script>
+  function initActionAside() {
+    const shareDialog = document.getElementById('share-dialog') as HTMLDialogElement | null
+    const donateDialog = document.getElementById('donate-dialog') as HTMLDialogElement | null
+
+    document.querySelectorAll('[data-share-open]').forEach((btn) => {
+      if ((btn as HTMLElement).dataset.bound === 'true') return
+      ;(btn as HTMLElement).dataset.bound = 'true'
+      btn.addEventListener('click', () => shareDialog?.showModal())
+    })
+    document.querySelectorAll('[data-donate-open]').forEach((btn) => {
+      if ((btn as HTMLElement).dataset.bound === 'true') return
+      ;(btn as HTMLElement).dataset.bound = 'true'
+      btn.addEventListener('click', () => donateDialog?.showModal())
+    })
+
+    if (shareDialog && shareDialog.dataset.bound !== 'true') {
+      shareDialog.dataset.bound = 'true'
+      const { url, text, via } = shareDialog.dataset
+      shareDialog.addEventListener('click', (e) => {
+        if (e.target === shareDialog) shareDialog.close()
+      })
+      shareDialog.querySelector('[data-share-twitter]')?.addEventListener('click', () => {
+        window.open(
+          `https://twitter.com/intent/tweet?url=${encodeURIComponent(url!)}&text=${encodeURIComponent(text!)}&via=${encodeURIComponent(via!)}`,
+        )
+      })
+      shareDialog.querySelector('[data-share-copy]')?.addEventListener('click', () => {
+        navigator.clipboard.writeText(url!)
+        ;window.toast?.success('已复制到剪贴板')
+      })
+    }
+
+    if (donateDialog && donateDialog.dataset.bound !== 'true') {
+      donateDialog.dataset.bound = 'true'
+      donateDialog.addEventListener('click', (e) => {
+        if (e.target === donateDialog) donateDialog.close()
+      })
+    }
+  }
+
+  document.addEventListener('astro:page-load', initActionAside)
+  initActionAside()
+</script>
