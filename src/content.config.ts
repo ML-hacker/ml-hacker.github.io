@@ -21,6 +21,8 @@ const posts = defineCollection({
     comments: z.boolean().default(true),
     draft: z.boolean().default(false),
     sticky: z.number().default(0),
+    // 文章密码（SHA-256 hash），设置后文章需要输入密码才能查看
+    password: z.string().optional(),
   }),
 })
 

@@ -113,9 +113,41 @@ const lastMod = current.data.lastMod || current.data.date
       </header>
     </div>
     <div class="col-start-1 min-w-0">
-      <MarkdownWrapper>
-        <Content />
-      </MarkdownWrapper>
+      {
+        current.data.password ? (
+          <>
+            <div id="password-gate" class="max-w-md mx-auto py-16 text-center" data-password-hash={current.data.password}>
+              <div class="text-5xl mb-4">🔒</div>
+              <p class="text-lg font-semibold mb-6">本文已加密，请输入密码查看</p>
+              <div class="flex gap-2 justify-center">
+                <input
+                  id="password-input"
+                  type="password"
+                  class="px-3 py-2 rounded-lg border border-primary bg-secondary outline-none"
+                  placeholder="请输入密码"
+                />
+                <button
+                  id="password-submit"
+                  type="button"
+                  class="px-4 py-2 rounded-lg bg-accent text-white font-semibold cursor-pointer"
+                >
+                  确认
+                </button>
+              </div>
+              <p id="password-error" class="mt-3 text-sm text-red-500 hidden">密码错误，请重试</p>
+            </div>
+            <div id="protected-content" class="hidden">
+              <MarkdownWrapper>
+                <Content />
+              </MarkdownWrapper>
+            </div>
+          </>
+        ) : (
+          <MarkdownWrapper>
+            <Content />
+          </MarkdownWrapper>
+        )
+      }
     </div>
     <div class="hidden lg:block" data-pagefind-ignore>
       <aside class="sticky top-20">
@@ -162,3 +194,39 @@ const lastMod = current.data.lastMod || current.data.date
     </div>
   </div>
 </MarkdownLayout>
+
+<script>
+  function sha256(str: string): Promise<string> {
+    return crypto.subtle
+      .digest('SHA-256', new TextEncoder().encode(str))
+      .then((buf) =>
+        Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join(''),
+      )
+  }
+
+  const gate = document.getElementById('password-gate')
+  if (gate) {
+    const input = document.getElementById('password-input') as HTMLInputElement
+    const submit = document.getElementById('password-submit')
+    const error = document.getElementById('password-error')
+    const content = document.getElementById('protected-content')
+    const expectedHash = gate.dataset.passwordHash
+
+    const check = async () => {
+      const hash = await sha256(input.value)
+      if (hash === expectedHash) {
+        gate.classList.add('hidden')
+        content?.classList.remove('hidden')
+      } else {
+        error?.classList.remove('hidden')
+      }
+    }
+
+    submit?.addEventListener('click', check)
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') check()
+    })
+  }
+</script>
