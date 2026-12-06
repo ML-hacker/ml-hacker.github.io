@@ -1,1 +1,0 @@
-import{r as e}from"./date.CG7hUths.js";function t(){document.querySelectorAll(`[data-relative-date]`).forEach(t=>{if(t.dataset.replaced===`true`)return;let n=e(new Date(t.dataset.relativeDate));n&&(t.textContent=n,t.dataset.replaced=`true`)})}document.addEventListener(`astro:page-load`,t),t();

@@ -1,1 +1,0 @@
-import{n as e,r as t,t as n}from"./theme.t-XN2jEn.js";var r=[`4-4`,`5-12`,`7-7`,`9-18`,`12-13`];function i(){let e=new Date,t=`${e.getMonth()+1}-${e.getDate()}`;return r.includes(t)}function a(){let r=e(),a=t();n(r===`system`?a:r),i()&&document.documentElement.classList.add(`gray`)}a(),document.addEventListener(`astro:after-swap`,a);

@@ -1,1 +1,0 @@
-function e(e){document.documentElement.setAttribute(`data-theme`,e)}function t(){return window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`}var n=`gyoza-theme`;function r(){let e=localStorage.getItem(n);return e===`dark`||e===`light`?e:(i(`system`),`system`)}function i(e){localStorage.setItem(n,e)}export{i,r as n,t as r,e as t};
